@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS‑Only Micro‑Interactions Library</title>
+  <link rel="icon" href="./assets/logo.svg" />
+  <!-- Tokens then base then components (cascade layers order) -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components/tooltip.css" />
+  <link rel="stylesheet" href="./styles/components/dropdown.css" />
+  <link rel="stylesheet" href="./styles/components/accordion.css" />
+  <link rel="stylesheet" href="./styles/components/toggle.css" />
+  <link rel="stylesheet" href="./styles/components/tabs.css" />
+  <link rel="stylesheet" href="./styles/components/modal.css" />
+  <link rel="stylesheet" href="./styles/components/toast.css" />
+  <link rel="stylesheet" href="./styles/components/progress.css" />
+  <link rel="stylesheet" href="./styles/components/skeleton.css" />
+  <link rel="stylesheet" href="./styles/components/card.css" />
+  <link rel="stylesheet" href="./styles/components/ripple.css" />
+  <link rel="stylesheet" href="./styles/components/menu.css" />
+</head>
+<body>
+  <header class="container header">
+    <img src="./assets/logo.svg" alt="" class="logo" />
+    <h1>CSS‑Only Micro‑Interactions</h1>
+    <p class="muted">Modern, accessible patterns using pure CSS: :has(), :focus-visible, :focus-within, :checked, :target, and more.</p>
+  </header>
+
+  <main class="container grid">
+    <!-- Tooltip -->
+    <section class="panel">
+      <h2>Tooltip</h2>
+      <?php /* Remove PHP if not needed; just inline HTML from components/*.html */ ?>
+      <!-- Include snippet -->
+      <div class="snippet">
+        <!-- Tooltip -->
+        <span class="tooltip" data-tip="Copy to clipboard">
+          <button class="btn">Hover or focus me</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- Dropdown -->
+    <section class="panel">
+      <h2>Dropdown</h2>
+      <div class="snippet">
+        <details class="dropdown">
+          <summary class="btn">Open menu</summary>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="#" role="menuitem">Profile</a></li>
+            <li><a href="#" role="menuitem">Settings</a></li>
+            <li><a href="#" role="menuitem">Sign out</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Accordion -->
+    <section class="panel">
+      <h2>Accordion</h2>
+      <div class="snippet">
+        <details class="accordion">
+          <summary>What is this?</summary>
+          <p>Pure CSS accordion using details/summary. Focusable, keyboard‑friendly out of the box.</p>
+        </details>
+        <details class="accordion">
+          <summary>Why CSS only?</summary>
+          <p>Smaller, faster, progressively enhanced. JS can layer on top if needed.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Toggle -->
+    <section class="panel">
+      <h2>Toggle (Switch)</h2>
+      <div class="snippet">
+        <label class="switch">
+          <input type="checkbox" />
+          <span class="track"><span class="thumb" aria-hidden="true"></span></span>
+          <span class="switch-label">Enable notifications</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <section class="panel">
+      <h2>Tabs</h2>
+      <div class="snippet tabs">
+        <input type="radio" name="tab" id="tab1" checked />
+        <label for="tab1" class="tab">Overview</label>
+        <input type="radio" name="tab" id="tab2" />
+        <label for="tab2" class="tab">Details</label>
+        <input type="radio" name="tab" id="tab3" />
+        <label for="tab3" class="tab">Reviews</label>
+
+        <div class="tab-panels">
+          <div class="tab-panel">Overview content.</div>
+          <div class="tab-panel">Technical details.</div>
+          <div class="tab-panel">User reviews.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <section class="panel">
+      <h2>Modal</h2>
+      <div class="snippet">
+        <a class="btn" href="#demo-modal">Open modal</a>
+        <div id="demo-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-card">
+            <h3 id="modal-title">Pure CSS Modal</h3>
+            <p>This modal uses the :target selector. Press escape focus trap is not available without JS, but focus styles are strong.</p>
+            <a class="btn ghost" href="#">Close</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <section class="panel">
+      <h2>Toast</h2>
+      <div class="snippet">
+        <input type="checkbox" id="toast-toggle" hidden />
+        <label for="toast-toggle" class="btn">Toggle toast</label>
+        <div class="toast">
+          <div class="toast-item">Saved successfully.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="snippet">
+        <label class="progress">
+          <input type="range" min="0" max="100" value="65" />
+          <span class="bar"><span class="fill" style="--value:65%"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Skeleton -->
+    <section class="panel">
+      <h2>Skeleton</h2>
+      <div class="snippet">
+        <div class="skeleton card">
+          <div class="skeleton-avatar"></div>
+          <div class="skeleton-lines">
+            <span></span><span></span><span class="short"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card hover -->
+    <section class="panel">
+      <h2>Card Hover</h2>
+      <div class="snippet">
+        <article class="card hover">
+          <h3>Interactive Card</h3>
+          <p class="muted">Elevates and tilts slightly on hover/focus within.</p>
+          <a href="#" class="btn ghost">Action</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ripple press -->
+    <section class="panel">
+      <h2>Button Press (Ripple‑like)</h2>
+      <div class="snippet">
+        <button class="btn ripple">Click me</button>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="panel">
+      <h2>Navigation Menu</h2>
+      <nav class="snippet nav">
+        <input type="checkbox" id="nav-toggle" hidden />
+        <label for="nav-toggle" class="btn ghost nav-btn">Menu</label>
+        <ul class="menu">
+          <li><a href="#">Home</a></li>
+          <li class="has-sub">
+            <input type="checkbox" id="sub-1" hidden />
+            <label for="sub-1">Products</label>
+            <ul class="submenu">
+              <li><a href="#">Laptops</a></li>
+              <li><a href="#">Phones</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small class="muted">Built with modern CSS. No JavaScript.</small>
+  </footer>
+</body>
+</html>
